@@ -15,16 +15,18 @@ function itemRowHtml(it) {
 
 // ---- ITEM ROW CON PLAZO ----
 function itemRowHtmlConPlazo(it) {
-    return `<div class="item-row" data-item="${it.id}" style="display:grid;grid-template-columns:1fr 80px 70px 50px 70px 30px;gap:8px;align-items:start;margin-bottom:8px;">
-        <textarea class="it-actividad" placeholder="Descripción" style="min-height:36px;font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;font-family:'Inter',sans-serif;">${esc(it.actividad||'')}</textarea>
-        <input class="it-pu" type="number" step="0.01" placeholder="P.U." value="${it.pu||0}" style="font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;">
-        <input class="it-unidad" placeholder="Unidad" value="${attr(it.unidad||'')}" style="font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;">
-        <input class="it-cantidad" type="number" step="1" placeholder="Cant." value="${it.cantidad||1}" style="font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;">
-        <input class="it-plazo" type="number" step="1" placeholder="Plazo" value="${it.plazo||0}" style="font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;width:60px;">
-        <button type="button" class="item-remove" style="background:none;border:none;color:#C0392B;cursor:pointer;font-size:18px;padding:2px 4px;">×</button>
-    </div>`;
+    return '<div class="item-row cot-item-row" data-item="' + it.id + '">' +
+        '<textarea class="it-actividad" placeholder="Descripción">' + esc(it.actividad||'') + '</textarea>' +
+        '<input class="it-pu" type="number" step="0.01" placeholder="P.U." value="' + (it.pu||0) + '">' +
+        '<input class="it-unidad" placeholder="Unidad" value="' + attr(it.unidad||'') + '">' +
+        '<input class="it-cantidad" type="number" step="1" placeholder="Cant." value="' + (it.cantidad||1) + '">' +
+        '<input class="it-plazo" type="number" step="1" placeholder="Plazo" value="' + (it.plazo||0) + '">' +
+        '<div class="cot-item-actions">' +
+        '<button type="button" class="item-move-up" title="Subir actividad" aria-label="Subir actividad">↑</button>' +
+        '<button type="button" class="item-move-down" title="Bajar actividad" aria-label="Bajar actividad">↓</button>' +
+        '<button type="button" class="item-remove" title="Eliminar actividad" aria-label="Eliminar actividad">×</button>' +
+        '</div></div>';
 }
-
 // ============================================================
 // MODAL - COTIZACIONES
 // ============================================================
@@ -53,7 +55,7 @@ function openCotModal(cot) {
     const overlay = document.createElement('div');
     overlay.className = 'overlay';
     overlay.innerHTML = `
-        <div class="modal">
+        <div class="modal cotizacion-modal">
             <div class="modal-h">
                 <h3>${isNew ? 'Nueva cotización' : 'Editar cotización'}</h3>
                 <button class="close" id="m-close">&times;</button>
@@ -79,14 +81,7 @@ function openCotModal(cot) {
                     </div>
                 </div>
                 
-                <div style="display:grid;grid-template-columns:1fr 80px 70px 50px 70px 30px;gap:8px;align-items:center;margin-bottom:6px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-soft);font-weight:600;padding:0 4px;">
-                    <span>Actividad</span>
-                    <span style="text-align:right;">P.U. [Bs]</span>
-                    <span>Unidad</span>
-                    <span style="text-align:center;">Cant.</span>
-                    <span style="text-align:center;">Plazo</span>
-                    <span style="text-align:center;"></span>
-                </div>
+                <div class="cot-items-head"><span>Actividad</span><span>P.U. [Bs]</span><span>Unidad</span><span>Cant.</span><span>Plazo</span><span>Orden</span></div>
                 
                 <div class="items-block" id="items-block">
                     ${c.items.map(it => itemRowHtmlConPlazo(it)).join('')}
@@ -154,7 +149,12 @@ function openCotModal(cot) {
     };
 
     overlay.querySelector('#items-block').addEventListener('click', e => {
-        if (e.target.classList.contains('item-remove')) {
+        const row = e.target.closest('.item-row');
+        if (row && e.target.classList.contains('item-move-up') && row.previousElementSibling) {
+            row.parentNode.insertBefore(row, row.previousElementSibling);
+        } else if (row && e.target.classList.contains('item-move-down') && row.nextElementSibling) {
+            row.parentNode.insertBefore(row.nextElementSibling, row);
+        } else if (e.target.classList.contains('item-remove')) {
             const row = e.target.closest('.item-row');
             if (overlay.querySelectorAll('.item-row').length > 1) {
                 row.remove();
