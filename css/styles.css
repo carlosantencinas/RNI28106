@@ -1090,10 +1090,16 @@ th.active .sort-icon { opacity: 1; }
     min-width: 0;
     box-sizing: border-box;
     margin: 0 0 12px;
-    padding: 10px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--surface-hover);
+    padding: 11px 12px;
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid #9eb4ca;
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--surface) 96%, #9eb4ca 4%);
+    box-shadow: 0 1px 3px rgba(35, 55, 80, 0.045);
+}
+#items-block .cot-item-row:nth-child(even) {
+    border-left-color: #a9bdb5;
+    background: color-mix(in srgb, var(--surface) 96%, #a9bdb5 4%);
 }
 #items-block .cot-item-row .it-actividad-cell {
     display: block;
