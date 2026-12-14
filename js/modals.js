@@ -23,15 +23,18 @@ function cotActividadHtml(texto) {
         '</div>';
 }
 function itemRowHtmlConPlazo(it) {
-    return '<div class="item-row" data-item="' + it.id + '" style="display:grid;grid-template-columns:minmax(240px,1fr) 82px 72px 52px 72px 88px 30px;gap:7px;align-items:start;margin-bottom:8px;min-width:650px;">' +
+    return '<div class="item-row cot-item-row" data-item="' + it.id + '">' +
         cotActividadHtml(it.actividad) +
-        '<input class="it-pu" type="number" step="0.01" placeholder="P.U." value="' + (it.pu||0) + '" style="font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;">' +
-        '<input class="it-unidad" placeholder="Unidad" value="' + attr(it.unidad||'') + '" style="font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;">' +
-        '<input class="it-cantidad" type="number" step="1" placeholder="Cant." value="' + (it.cantidad||1) + '" style="font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;">' +
-        '<input class="it-plazo" type="number" step="1" placeholder="Plazo" value="' + (it.plazo||0) + '" style="font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;width:100%;">' +
+        '<input class="it-pu" type="number" step="0.01" placeholder="P.U." value="' + (it.pu||0) + '">' +
+        '<input class="it-unidad" placeholder="Unidad" value="' + attr(it.unidad||'') + '">' +
+        '<input class="it-cantidad" type="number" step="1" placeholder="Cant." value="' + (it.cantidad||1) + '">' +
+        '<input class="it-plazo" type="number" step="1" placeholder="Plazo" value="' + (it.plazo||0) + '">' +
         '<div class="it-subtotal" style="font-weight:700;text-align:right;font-size:12px;color:var(--primary);padding:7px 4px;white-space:nowrap;">' + bs((Number(it.pu)||0)*(Number(it.cantidad)||0)) + '</div>' +
-        '<button type="button" class="item-remove" title="Eliminar actividad" style="background:none;border:none;color:#C0392B;cursor:pointer;font-size:18px;padding:2px 4px;align-self:start;justify-self:center;">×</button>' +
-    '</div>';
+        '<div class="cot-item-actions">' +
+        '<button type="button" class="item-move-up" title="Subir actividad" aria-label="Subir actividad">↑</button>' +
+        '<button type="button" class="item-move-down" title="Bajar actividad" aria-label="Bajar actividad">↓</button>' +
+        '<button type="button" class="item-remove" title="Eliminar actividad" aria-label="Eliminar actividad">×</button>' +
+        '</div></div>';
 }
 
 // ============================================================
@@ -181,8 +184,12 @@ function openCotModal(cot) {
     };
 
     overlay.querySelector('#items-block').addEventListener('click', e => {
-        if (e.target.classList.contains('item-remove')) {
-            const row = e.target.closest('.item-row');
+        const row = e.target.closest('.item-row');
+        if (row && e.target.classList.contains('item-move-up') && row.previousElementSibling) {
+            row.parentNode.insertBefore(row, row.previousElementSibling);
+        } else if (row && e.target.classList.contains('item-move-down') && row.nextElementSibling) {
+            row.parentNode.insertBefore(row.nextElementSibling, row);
+        } else if (row && e.target.classList.contains('item-remove')) {
             if (overlay.querySelectorAll('.item-row').length > 1) {
                 row.remove();
                 recalc();
