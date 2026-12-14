@@ -1152,3 +1152,5 @@ th.active .sort-icon { opacity: 1; }
     #items-block .cot-item-row .it-subtotal { grid-column:1 / 3; text-align:left !important; }
     #items-block .cot-item-row .cot-item-actions { grid-column:3; grid-row:2 / span 3; flex-wrap:wrap; }
 }
+
+.cot-items-head { display: none; }
