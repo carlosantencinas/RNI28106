@@ -25,16 +25,17 @@ function cotActividadHtml(texto) {
 function itemRowHtmlConPlazo(it) {
     return '<div class="item-row cot-item-row" data-item="' + it.id + '">' +
         cotActividadHtml(it.actividad) +
-        '<input class="it-pu" type="number" step="0.01" placeholder="P.U." value="' + (it.pu||0) + '">' +
-        '<input class="it-unidad" placeholder="Unidad" value="' + attr(it.unidad||'') + '">' +
-        '<input class="it-cantidad" type="number" step="1" placeholder="Cant." value="' + (it.cantidad||1) + '">' +
-        '<input class="it-plazo" type="number" step="1" placeholder="Plazo" value="' + (it.plazo||0) + '">' +
-        '<div class="it-subtotal" style="font-weight:700;text-align:right;font-size:12px;color:var(--primary);padding:7px 4px;white-space:nowrap;">' + bs((Number(it.pu)||0)*(Number(it.cantidad)||0)) + '</div>' +
+        '<div class="cot-fields-row">' +
+        '<label class="cot-field"><span>P.U. [Bs]</span><input class="it-pu" type="number" step="0.01" placeholder="0.00" value="' + (it.pu||0) + '"></label>' +
+        '<label class="cot-field"><span>Unidad</span><input class="it-unidad" placeholder="Unidad" value="' + attr(it.unidad||'') + '"></label>' +
+        '<label class="cot-field"><span>Cant.</span><input class="it-cantidad" type="number" step="1" placeholder="0" value="' + (it.cantidad||1) + '"></label>' +
+        '<label class="cot-field"><span>Plazo</span><input class="it-plazo" type="number" step="1" placeholder="0" value="' + (it.plazo||0) + '"></label>' +
+        '<div class="cot-field cot-subtotal-field"><span>Subtotal</span><div class="it-subtotal">' + bs((Number(it.pu)||0)*(Number(it.cantidad)||0)) + '</div></div>' +
         '<div class="cot-item-actions">' +
         '<button type="button" class="item-move-up" title="Subir actividad" aria-label="Subir actividad">↑</button>' +
         '<button type="button" class="item-move-down" title="Bajar actividad" aria-label="Bajar actividad">↓</button>' +
         '<button type="button" class="item-remove" title="Eliminar actividad" aria-label="Eliminar actividad">×</button>' +
-        '</div></div>';
+        '</div></div></div>';
 }
 
 // ============================================================
@@ -90,16 +91,6 @@ function openCotModal(cot) {
                             ${['borrador','enviada','aceptada','rechazada'].map(e => `<option value="${e}" ${c.estado===e?'selected':''}>${e}</option>`).join('')}
                         </select>
                     </div>
-                </div>
-                
-                <div style="display:grid;grid-template-columns:minmax(240px,1fr) 82px 72px 52px 72px 88px 30px;gap:7px;align-items:center;margin-bottom:6px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-soft);font-weight:600;padding:0 4px;">
-                    <span>Actividad</span>
-                    <span style="text-align:right;">P.U. [Bs]</span>
-                    <span>Unidad</span>
-                    <span style="text-align:center;">Cant.</span>
-                    <span style="text-align:center;">Plazo</span>
-                    <span style="text-align:right;">Subtotal</span>
-                    <span style="text-align:center;"></span>
                 </div>
                 
                 <div class="items-block" id="items-block" style="width:100%;overflow-x:auto;padding-bottom:4px;">
