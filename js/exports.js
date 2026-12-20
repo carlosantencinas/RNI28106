@@ -667,6 +667,21 @@ function drawPreparedMarkdownActivityCell(doc, cell) {
     }
 }
 
+// Convierte códigos hexadecimales de materiales en nombres legibles para el cliente.
+function cotColorNombreTexto(texto) {
+    const nombres = {
+        '#ffffff': 'Blanco', '#fff': 'Blanco', '#000000': 'Negro', '#000': 'Negro',
+        '#ff0000': 'Rojo', '#00ff00': 'Verde', '#0000ff': 'Azul', '#ffff00': 'Amarillo',
+        '#ffa500': 'Naranja', '#800080': 'Morado', '#808080': 'Gris', '#c0c0c0': 'Plateado',
+        '#a52a2a': 'Marrón', '#ffc0cb': 'Rosado', '#00ffff': 'Cian', '#f5f5dc': 'Beige',
+        '#008000': 'Verde', '#000080': 'Azul marino', '#800000': 'Granate', '#40e0d0': 'Turquesa'
+    };
+    return String(texto || '').replace(/#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\\b/g, hex => {
+        const nombre = nombres[hex.toLowerCase()];
+        return nombre || ('Color ' + hex.toUpperCase());
+    });
+}
+
 // ---- EXPORTAR PDF - COTIZACIONES ----
 // ---- EXPORTAR PDF - COTIZACIONES (CON PLAZO) ----
 function exportPDF(c) {
@@ -756,7 +771,7 @@ function exportPDF(c) {
         },
         margin: { left: 15, right: 15 }
     });
-    y = doc.lastAutoTable.finalY + 8;
+    y = doc.lastAutoTable.finalY + 4;
 
     const subtotal = cotSubtotal(c);
     const total = cotTotal(c);
@@ -812,9 +827,9 @@ function exportPDF(c) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8.5);
         doc.setTextColor(60, 66, 71);
-        const delLines = doc.splitTextToSize(c.entregables, pageW - 30);
+        const delLines = doc.splitTextToSize(cotColorNombreTexto(c.entregables), pageW - 30);
         doc.text(delLines, 15, y);
-        y += delLines.length * 4 + 6;
+        y += delLines.length * 4 + 3;
     }
 
     if (c.nota) {
@@ -822,9 +837,9 @@ function exportPDF(c) {
             y = 20; }
         doc.setFontSize(8);
         doc.setTextColor(100, 105, 110);
-        const noteLines = doc.splitTextToSize(`Nota: ${c.nota}`, pageW - 30);
+        const noteLines = doc.splitTextToSize(`Nota: ${cotColorNombreTexto(c.nota)}`, pageW - 30);
         doc.text(noteLines, 15, y);
-        y += noteLines.length * 4 + 10;
+        y += noteLines.length * 4 + 4;
     }
 
     if (y > 255) { doc.addPage();
