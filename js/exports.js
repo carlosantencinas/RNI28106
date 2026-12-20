@@ -739,7 +739,7 @@ function exportPDF(c) {
         head: [['Nº', 'Actividad', 'P.U. [Bs]', 'Unidad', 'Cant.', 'Plazo (días)', 'Subtotal [Bs]']],
         body: c.items.map((it, i) => [
             String(i + 1),
-            it.actividad || '',
+            cotColorNombreTexto(it.actividad || ''),
             (Number(it.pu) || 0).toFixed(2),
             it.unidad || '',
             String(it.cantidad || 0),
@@ -749,7 +749,7 @@ function exportPDF(c) {
         styles: { fontSize: 8.5, cellPadding: 2.5, valign: 'top', textColor: [30, 36, 41] },
         didParseCell: function(data) {
             if (data.section === 'body' && data.column.index === 1) {
-                const raw = c.items[data.row.index]?.actividad || '';
+                const raw = cotColorNombreTexto(c.items[data.row.index]?.actividad || '');
                 prepareMarkdownActivityCell(doc, data.cell, raw, 8.5);
             }
         },
